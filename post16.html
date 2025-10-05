@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Biology Data</title>
+<style>
+/* Reset and base styles */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #0c0c2c, #1c1c50);
+color: #e6e6ff;
+min-height: 100vh;
+padding-top: 70px;
+overflow-x: hidden;
+position: relative;
+}
+
+/* Animated stars background */
+.stars {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+pointer-events: none;
+}
+
+.star {
+position: absolute;
+background: white;
+border-radius: 50%;
+animation: twinkle var(--duration, 4s) infinite ease-in-out;
+opacity: var(--opacity, 0.6);
+}
+
+@keyframes twinkle {
+0%, 100% { opacity: 0.1; }
+50% { opacity: var(--opacity, 0.8); }
+}
+
+/* Header styles */
+header {
+position: fixed;
+top: 0;
+width: 100%;
+background: rgba(12, 12, 44, 0.95);
+backdrop-filter: blur(12px);
+padding: 18px 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 100;
+border-bottom: 1px solid rgba(94, 158, 255, 0.3);
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo-icon {
+width: 50px;
+height: 50px;
+background: linear-gradient(135deg, #4facfe, #00f2fe);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+color: #0c0c2c;
+box-shadow: 0 0 15px rgba(79, 172, 254, 0.6);
+}
+
+.logo h1 {
+font-size: 1.6rem;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight: 700;
+letter-spacing: -0.5px;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: 28px;
+}
+
+nav a {
+color: #b0b0ff;
+text-decoration: none;
+font-weight: 600;
+font-size: 1.05rem;
+transition: all 0.3s ease;
+padding: 6px 12px;
+border-radius: 6px;
+}
+
+nav a:hover, nav a.active {
+color: #ffffff;
+background: rgba(79, 172, 254, 0.15);
+transform: translateY(-2px);
+}
+
+/* Hero section */
+.hero {
+text-align: center;
+padding: 100px 20px 60px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.hero h2 {
+font-size: 3.2rem;
+margin-bottom: 24px;
+background: linear-gradient(to right, #4facfe, #00f2fe, #4facfe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-size: 200% 200%;
+animation: gradientShift 3s ease infinite;
+line-height: 1.2;
+}
+
+@keyframes gradientShift {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+.hero p {
+font-size: 1.3rem;
+line-height: 1.7;
+color: #d0d0ff;
+margin-bottom: 40px;
+max-width: 700px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* Content grid */
+.content-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 32px;
+padding: 0 20px 60px;
+max-width: 1400px;
+margin: 0 auto;
+}
+
+.card {
+background: rgba(28, 28, 80, 0.4);
+backdrop-filter: blur(10px);
+border-radius: 20px;
+padding: 32px;
+border: 1px solid rgba(94, 158, 255, 0.2);
+transition: all 0.4s ease;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+
+.card:hover {
+transform: translateY(-10px);
+background: rgba(38, 38, 90, 0.6);
+border-color: rgba(94, 158, 255, 0.4);
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.4s ease;
+}
+
+.card:hover::before {
+transform: scaleX(1);
+}
+
+.card-icon {
+font-size: 2.2rem;
+margin-bottom: 20px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+display: inline-block;
+}
+
+.card h3 {
+font-size: 1.5rem;
+margin-bottom: 16px;
+color: #ffffff;
+font-weight: 700;
+}
+
+.card p {
+font-size: 1.05rem;
+line-height: 1.6;
+color: #c0c0ff;
+margin-bottom: 0;
+}
+
+/* Footer */
+footer {
+text-align: center;
+padding: 30px;
+margin-top: 20px;
+border-top: 1px solid rgba(94, 158, 255, 0.2);
+color: #a0a0ff;
+font-size: 0.95rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+.hero h2 {
+font-size: 2.3rem;
+}
+
+.hero p {
+font-size: 1.1rem;
+}
+
+nav ul {
+gap: 18px;
+}
+
+.content-grid {
+grid-template-columns: 1fr;
+padding: 0 15px 40px;
+}
+
+.card {
+padding: 24px;
+}
+}
+
+@media (max-width: 480px) {
+header {
+padding: 15px 4%;
+}
+
+.logo h1 {
+font-size: 1.3rem;
+}
+
+nav ul {
+gap: 12px;
+}
+
+nav a {
+font-size: 0.95rem;
+padding: 4px 8px;
+}
+
+.hero {
+padding: 60px 15px 40px;
+}
+
+.hero h2 {
+font-size: 2rem;
+}
+
+.hero p {
+font-size: 1rem;
+}
+}
+img{
+    width: 80vw;
+    height: 30vw;
+    align-items: center;
+    object-fit: fill;
+}
+</style></head>
+<body>
+<!-- Animated stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Header with Navigation -->
+<header>
+<div class="logo">
+<!-- <div class="logo-icon">🌌</div> -->
+<h1>Space Biology Data</h1>
+</div>
+<nav>
+<ul>
+<li><a href="#" class="active">Home</a></li>
+<li><a href="#">Research</a></li>
+<li><a href="#">Missions</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+<h2>Biology experiments</h2>
+<img src="image16.jpg" alt="image here">
+<p>
+ESA / Science & Exploration / Human and Robotic Exploration / Delta Mission
+ 
+ACTIN
+The role of weightlessness on actin metabolism in mammalian cells
+This experiment aims to study the effect of weightlessness on the structure and metabolism of the protein actin in mammalian cells. Actin is an important molecule for cell shape and movement. It is also one of two proteins involved in muscle contraction and is found in both skeletal and non-skeletal muscle.
+Fly over Xanthe Terra with Mars Express
+ESA’s Mars Express takes us on another mesmerising flight over curving channels carved by water, islands that have resisted erosion, and a maze of hilly terrain.
+Central to the tour is a 1300 km-long outflow channel called Shalbatana Vallis. It cascades down from the highland region of Xanthe Terra to the smoother lowlands of Chryse Planitia.
+Billions of years ago, water surged through this channel, creating many of the features we see today.
+The tour culminates in a spectacular view of a 100 km-wide impact crater, smashed out of Mars’s surface when it collided with a space rock.
+Enjoy the flight, and be sure to turn up the volume for the full audio guide experience.
+Processing notes:
+This film was created using the Mars Express High Resolution Stereo Camera Mars Chart (HMC30) data, an image mosaic made from single orbit observations of the mission’s High Resolution Stereo Camera (HRSC). The mosaic image, centred at 5°N/320°E, is combined with topography information from the digital terrain model to generate a three-dimensional landscape.
+For every second of the movie, 50 separate frames are rendered following a predefined camera path in the scene. The vertical exaggeration used for the animation is three-fold. Atmospheric effects, like clouds and haze, have been added to conceal the limits of the terrain model. The haze starts building up at a distance of 250 km.
+The HRSC camera on Mars Express is operated by the German Aerospace Center (DLR). The systematic processing of the camera data took place at the DLR Institute for Planetary Research in Berlin-Adlershof. The working group of Planetary Science and Remote Sensing at Freie Universität Berlin used the data to create the film.
+Access the related broadcast quality footage.
+•	CREDIT
+ESA/DLR/FU Berlin & NASA/JPL-Caltech/MSSS
+•	LICENCE
+CC BY-SA 3.0 IGO or ESA Standard Licence
+(content can be used under either licence)
+•	Closed captions availableCaptions and subtitles are available (automatically generated by YouTube) - select your language using the YouTube player controls. A non-YouTube version is available using the 'download' button above.
+•	Animation
+•	Space Science
+•	Mars Express
+•	Mars Martian environment
+
+Cassini proves complex chemistry in Enceladus ocean
+01/10/202518449 VIEWS69 LIKES
+ESA / Science & Exploration / Space Science / Cassini-Huygens
+Scientists digging through data collected by the Cassini spacecraft have found new complex organic molecules spewing from Saturn’s moon Enceladus. This is a clear sign that complex chemical reactions are taking place within its underground ocean. Some of these reactions could be part of chains that lead to even more complex, potentially biologically relevant molecules.
+Published today in Nature Astronomy, this discovery further strengthens the case for a dedicated European Space Agency (ESA) mission to orbit and land on Enceladus.
+ Saturn's moon Enceladus
+In 2005, Cassini found the first evidence that Enceladus has a hidden ocean beneath its icy surface. Jets of water burst from cracks close to the moon’s south pole, shooting ice grains into space. Smaller than grains of sand, some of the tiny pieces of ice fall back onto the moon’s surface, whilst others escape and form a ring around Saturn that traces Enceladus’s orbit.
+Lead author Nozair Khawaja explains what we already knew: “Cassini was detecting samples from Enceladus all the time as it flew through Saturn’s E ring. We had already found many organic molecules in these ice grains, including precursors for amino acids.
+ Saturn’s E ring is created by icy grains spewed from Enceladus, visible in the centre of this image
+The ice grains in the ring can be hundreds of years old. As they have aged, they may have been ‘weathered’ and therefore altered by intense space radiation. Scientists wanted to investigate fresh grains ejected much more recently to get a better idea of what exactly is going on in Enceladus’s ocean.
+Fortunately, we already had the data. Back in 2008, Cassini flew straight through the icy spray. Pristine grains ejected only minutes before hit the spacecraft’s Cosmic Dust Analyzer (CDA) instrument at about 18 km/s. These were not only the freshest ice grains Cassini had ever detected, but also the fastest.
+ Cassini's Cosmic Dust Analyser instrument
+The speed mattered. Nozair explains why:
+“The ice grains contain not just frozen water, but also other molecules, including organics. At lower impact speeds, the ice shatters, and the signal from clusters of water molecules can hide the signal from certain organic molecules. But when the ice grains hit CDA fast, water molecules don’t cluster, and we have a chance to see these previously hidden signals.”
+It took years to build up knowledge from previous flybys and then apply it to decipher this data. But now, Nozair’s team has revealed what kind of molecules were present inside the fresh ice grains.
+They saw that certain organic molecules that had already been found distributed in the E ring were also present in the fresh ice grains. This confirms that they are created within Enceladus’s ocean.
+They also found totally new molecules that had never been seen before in ice grains from Enceladus. For the chemists reading, the newly detected molecular fragments included aliphatic, (hetero)cyclic ester/alkenes, ethers/ethyl and, tentatively, nitrogen- and oxygen-bearing compounds.
+On Earth, these same molecules are involved in the chains of chemical reactions that ultimately lead to the more complex molecules that are essential for life.
+ Organic molecules in Enceladus ice grains
+“There are many possible pathways from the organic molecules we found in the Cassini data to potentially biologically relevant compounds, which enhances the likelihood that the moon is habitable,” says Nozair.
+“There is much more in the data that we are currently exploring, so we are looking forward to finding out more in the near future.”
+Co-author Frank Postberg adds: “These molecules we found in the freshly ejected material prove that the complex organic molecules Cassini detected in Saturn’s E ring are not just a product of long exposure to space, but are readily available in Enceladus’s ocean.”
+Nicolas Altobelli, ESA Cassini project scientist adds: “It’s fantastic to see new discoveries emerging from Cassini data almost two decades after it was collected. It really showcases the long-term impact of our space missions. I look forward to comparing data from Cassini with data from ESA’s other missions to visit the icy moons of Saturn and Jupiter.”
+ The inside of Enceladus
+Returning to Enceladus
+Discoveries from Cassini are valuable for planning a future ESA mission dedicated to Enceladus. Studies for this ambitious mission have already begun. The plan is to fly through the jets and even land on the moon's south polar terrain to collect samples.
+A team of scientists and engineers is already considering the selection of modern scientific instruments that the spacecraft would carry. This latest result made using CDA will help guide that decision.
+ Concept for ESA's next mission to orbit and land on Enceladus
+Enceladus ticks all the boxes to be a habitable environment that could support life: the presence of liquid water, a source of energy, a specific set of chemical elements and complex organic molecules. A mission that takes measurements directly from the moon’s surface, seeking out signs of life, would offer Europe a front seat in Solar System science.
+“Even not finding life on Enceladus would be a huge discovery, because it raises serious questions about why life is not present in such an environment when the right conditions are there,” says Nozair.
+ 
+Notes for editors
+‘Detection of Organic Compounds in Freshly Ejected Ice Grains from Enceladus’s Ocean’ by N. Khawaja et al. is published today in Nature Astronomy. DOI: 10.1038/s41550-025-02655-y
+Lead author Nozair Khawaja conducted the research at Freie Universität Berlin and the University of Stuttgart, both in Germany. Frank Postberg is also affiliated with Freie Universität Berlin.
+Cassini-Huygens was a cooperative project of NASA, ESA and the Italian Space Agency. It comprised two elements: the Cassini orbiter and the Huygens probe.
+Cassini’s Cosmic Dust Analyzer (CDA) was led by the University of Stuttgart in Germany.
+ESA / Science & Exploration / Human and Robotic Exploration / Delta Mission
+ 
+ACTIN
+The role of weightlessness on actin metabolism in mammalian cells
+This experiment aims to study the effect of weightlessness on the structure and metabolism of the protein actin in mammalian cells. Actin is an important molecule for cell shape and movement. It is also one of two proteins involved in muscle contraction and is found in both skeletal and non-skeletal muscle.
+Fly over Xanthe Terra with Mars Express
+ESA’s Mars Express takes us on another mesmerising flight over curving channels carved by water, islands that have resisted erosion, and a maze of hilly terrain.
+Central to the tour is a 1300 km-long outflow channel called Shalbatana Vallis. It cascades down from the highland region of Xanthe Terra to the smoother lowlands of Chryse Planitia.
+Billions of years ago, water surged through this channel, creating many of the features we see today.
+The tour culminates in a spectacular view of a 100 km-wide impact crater, smashed out of Mars’s surface when it collided with a space rock.
+Enjoy the flight, and be sure to turn up the volume for the full audio guide experience.
+Processing notes:
+This film was created using the Mars Express High Resolution Stereo Camera Mars Chart (HMC30) data, an image mosaic made from single orbit observations of the mission’s High Resolution Stereo Camera (HRSC). The mosaic image, centred at 5°N/320°E, is combined with topography information from the digital terrain model to generate a three-dimensional landscape.
+For every second of the movie, 50 separate frames are rendered following a predefined camera path in the scene. The vertical exaggeration used for the animation is three-fold. Atmospheric effects, like clouds and haze, have been added to conceal the limits of the terrain model. The haze starts building up at a distance of 250 km.
+The HRSC camera on Mars Express is operated by the German Aerospace Center (DLR). The systematic processing of the camera data took place at the DLR Institute for Planetary Research in Berlin-Adlershof. The working group of Planetary Science and Remote Sensing at Freie Universität Berlin used the data to create the film.
+Access the related broadcast quality footage.
+•	CREDIT
+ESA/DLR/FU Berlin & NASA/JPL-Caltech/MSSS
+•	LICENCE
+CC BY-SA 3.0 IGO or ESA Standard Licence
+(content can be used under either licence)
+•	Closed captions availableCaptions and subtitles are available (automatically generated by YouTube) - select your language using the YouTube player controls. A non-YouTube version is available using the 'download' button above.
+•	Animation
+•	Space Science
+•	Mars Express
+•	Mars Martian environment
+
+Cassini proves complex chemistry in Enceladus ocean
+01/10/202518449 VIEWS69 LIKES
+ESA / Science & Exploration / Space Science / Cassini-Huygens
+Scientists digging through data collected by the Cassini spacecraft have found new complex organic molecules spewing from Saturn’s moon Enceladus. This is a clear sign that complex chemical reactions are taking place within its underground ocean. Some of these reactions could be part of chains that lead to even more complex, potentially biologically relevant molecules.
+Published today in Nature Astronomy, this discovery further strengthens the case for a dedicated European Space Agency (ESA) mission to orbit and land on Enceladus.
+ Saturn's moon Enceladus
+In 2005, Cassini found the first evidence that Enceladus has a hidden ocean beneath its icy surface. Jets of water burst from cracks close to the moon’s south pole, shooting ice grains into space. Smaller than grains of sand, some of the tiny pieces of ice fall back onto the moon’s surface, whilst others escape and form a ring around Saturn that traces Enceladus’s orbit.
+Lead author Nozair Khawaja explains what we already knew: “Cassini was detecting samples from Enceladus all the time as it flew through Saturn’s E ring. We had already found many organic molecules in these ice grains, including precursors for amino acids.
+ Saturn’s E ring is created by icy grains spewed from Enceladus, visible in the centre of this image
+The ice grains in the ring can be hundreds of years old. As they have aged, they may have been ‘weathered’ and therefore altered by intense space radiation. Scientists wanted to investigate fresh grains ejected much more recently to get a better idea of what exactly is going on in Enceladus’s ocean.
+Fortunately, we already had the data. Back in 2008, Cassini flew straight through the icy spray. Pristine grains ejected only minutes before hit the spacecraft’s Cosmic Dust Analyzer (CDA) instrument at about 18 km/s. These were not only the freshest ice grains Cassini had ever detected, but also the fastest.
+ Cassini's Cosmic Dust Analyser instrument
+The speed mattered. Nozair explains why:
+“The ice grains contain not just frozen water, but also other molecules, including organics. At lower impact speeds, the ice shatters, and the signal from clusters of water molecules can hide the signal from certain organic molecules. But when the ice grains hit CDA fast, water molecules don’t cluster, and we have a chance to see these previously hidden signals.”
+It took years to build up knowledge from previous flybys and then apply it to decipher this data. But now, Nozair’s team has revealed what kind of molecules were present inside the fresh ice grains.
+They saw that certain organic molecules that had already been found distributed in the E ring were also present in the fresh ice grains. This confirms that they are created within Enceladus’s ocean.
+They also found totally new molecules that had never been seen before in ice grains from Enceladus. For the chemists reading, the newly detected molecular fragments included aliphatic, (hetero)cyclic ester/alkenes, ethers/ethyl and, tentatively, nitrogen- and oxygen-bearing compounds.
+On Earth, these same molecules are involved in the chains of chemical reactions that ultimately lead to the more complex molecules that are essential for life.
+ Organic molecules in Enceladus ice grains
+“There are many possible pathways from the organic molecules we found in the Cassini data to potentially biologically relevant compounds, which enhances the likelihood that the moon is habitable,” says Nozair.
+“There is much more in the data that we are currently exploring, so we are looking forward to finding out more in the near future.”
+Co-author Frank Postberg adds: “These molecules we found in the freshly ejected material prove that the complex organic molecules Cassini detected in Saturn’s E ring are not just a product of long exposure to space, but are readily available in Enceladus’s ocean.”
+Nicolas Altobelli, ESA Cassini project scientist adds: “It’s fantastic to see new discoveries emerging from Cassini data almost two decades after it was collected. It really showcases the long-term impact of our space missions. I look forward to comparing data from Cassini with data from ESA’s other missions to visit the icy moons of Saturn and Jupiter.”
+ The inside of Enceladus
+Returning to Enceladus
+Discoveries from Cassini are valuable for planning a future ESA mission dedicated to Enceladus. Studies for this ambitious mission have already begun. The plan is to fly through the jets and even land on the moon's south polar terrain to collect samples.
+A team of scientists and engineers is already considering the selection of modern scientific instruments that the spacecraft would carry. This latest result made using CDA will help guide that decision.
+ Concept for ESA's next mission to orbit and land on Enceladus
+Enceladus ticks all the boxes to be a habitable environment that could support life: the presence of liquid water, a source of energy, a specific set of chemical elements and complex organic molecules. A mission that takes measurements directly from the moon’s surface, seeking out signs of life, would offer Europe a front seat in Solar System science.
+“Even not finding life on Enceladus would be a huge discovery, because it raises serious questions about why life is not present in such an environment when the right conditions are there,” says Nozair.
+ 
+Notes for editors
+‘Detection of Organic Compounds in Freshly Ejected Ice Grains from Enceladus’s Ocean’ by N. Khawaja et al. is published today in Nature Astronomy. DOI: 10.1038/s41550-025-02655-y
+Lead author Nozair Khawaja conducted the research at Freie Universität Berlin and the University of Stuttgart, both in Germany. Frank Postberg is also affiliated with Freie Universität Berlin.
+Cassini-Huygens was a cooperative project of NASA, ESA and the Italian Space Agency. It comprised two elements: the Cassini orbiter and the Huygens probe.
+Cassini’s Cosmic Dust Analyzer (CDA) was led by the University of Stuttgart in Germany.
+
+</p>
+</section>
+
+
+
+
+<!-- Content Grid -->
+<div class="content-grid">
+<div class="card" onclick="showContent('core')">
+<div class="card-icon">📚</div>
+<h3>Core Concepts</h3>
+<p>Understand the fundamental principles of space biology, including how microgravity and radiation affect living systems.</p>
+</div>
+
+<div class="card" onclick="showContent('life')">
+<div class="card-icon">🧬</div>
+<h3>Life Sciences in Space</h3>
+<p>Explore human physiology, plant growth, and microbial behavior in the unique conditions of space environments.</p>
+</div>
+
+<div class="card" onclick="showContent('tech')">
+<div class="card-icon">🔬</div>
+<h3>Scientific & Technological Aspects</h3>
+<p>Discover advanced research platforms, genomic technologies, and AI integration in space biology research.</p>
+</div>
+
+<div class="card" onclick="showContent('impact')">
+<div class="card-icon">🌍</div>
+<h3>Environmental and Mission Impact</h3>
+<p>Learn about space environment challenges, mission duration effects, and sustainable life support systems.</p>
+</div>
+
+<div class="card" onclick="showContent('missions')">
+<div class="card-icon">🚀</div>
+<h3>NASA Missions and Projects</h3>
+<p>Explore the International Space Station, Artemis program, and commercial partnerships advancing space biology.</p>
+</div>
+
+<div class="card" onclick="showContent('future')">
+<div class="card-icon">🔭</div>
+<h3>Future and Vision</h3>
+<p>Discover the roadmap for lunar habitats, personalized space medicine, and deep space exploration biology.</p>
+</div>
+</div>
+
+<footer>
+<p>&copy; 2025 Space Biology Explorer. Advancing life science research for humanity's future in space.</p>
+</footer>
+
+<script>
+// Create animated stars
+function createStars() {
+const starsContainer = document.getElementById('stars');
+const starCount = 120;
+
+for (let i = 0; i < starCount; i++) {
+const star = document.createElement('div');
+star.classList.add('star');
+
+// Random position
+const x = Math.random() * 100;
+const y = Math.random() * 100;
+star.style.left = `${x}%`;
+star.style.top = `${y}%`;
+
+// Random size (0.4px to 1.8px)
+const size = Math.random() * 1.4 + 0.4;
+star.style.width = `${size}px`;
+star.style.height = `${size}px`;
+
+// Random opacity
+const opacity = Math.random() * 0.7 + 0.3;
+star.style.setProperty('--opacity', opacity);
+
+// Random animation duration (2s to 6s)
+const duration = Math.random() * 4 + 2;
+star.style.setProperty('--duration', `${duration}s`);
+
+// Random animation delay
+star.style.animationDelay = `${Math.random() * 3}s`;
+
+starsContainer.appendChild(star);
+}
+}
+
+// Content data
+const contentData = {
+core: {
+title: "Core Concepts",
+details: "Space Biology is the study of how living organisms — including humans, animals, plants, and microorganisms — respond, adapt, and survive in the conditions of outer space. It explores the effects of microgravity, radiation, isolation, and space environments on biological systems."
+},
+life: {
+title: "Life Sciences in Space",
+details: "Research focuses on human health in microgravity, plant growth for sustainable food production, microbial behavior changes in space, and cellular responses to spaceflight conditions."
+},
+tech: {
+title: "Scientific & Technological Aspects",
+details: "Modern space biology utilizes advanced platforms like the ISS, genomic sequencing technologies, AI-powered data analysis, and emerging techniques like 3D bioprinting for tissue engineering."
+},
+impact: {
+title: "Environmental and Mission Impact",
+details: "Space biology addresses challenges of long-duration missions, develops closed-loop life support systems, and considers planetary protection protocols for sustainable space exploration."
+},
+missions: {
+title: "NASA Missions and Projects",
+details: "Key initiatives include ISS biological research, Artemis lunar program preparations, commercial crew partnerships, and specialized facilities like Veggie for space agriculture experiments."
+},
+future: {
+title: "Future and Vision",
+details: "The future includes establishing lunar and Martian habitats, developing personalized space medicine, enabling deep space exploration, and applying space biology discoveries to benefit life on Earth."
+}
+};
+
+// Show content function
+function showContent(key) {
+const content = contentData[key];
+if (content) {
+alert(`${content.title}\n\n${content.details}`);
+}
+}
+
+// Initialize stars on load
+window.addEventListener('load', createStars);
+</script></body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Biology Data</title>
+<style>
+/* Reset and base styles */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #0c0c2c, #1c1c50);
+color: #e6e6ff;
+min-height: 100vh;
+padding-top: 70px;
+overflow-x: hidden;
+position: relative;
+}
+
+/* Animated stars background */
+.stars {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1;
+pointer-events: none;
+}
+
+.star {
+position: absolute;
+background: white;
+border-radius: 50%;
+animation: twinkle var(--duration, 4s) infinite ease-in-out;
+opacity: var(--opacity, 0.6);
+}
+
+@keyframes twinkle {
+0%, 100% { opacity: 0.1; }
+50% { opacity: var(--opacity, 0.8); }
+}
+
+/* Header styles */
+header {
+position: fixed;
+top: 0;
+width: 100%;
+background: rgba(12, 12, 44, 0.95);
+backdrop-filter: blur(12px);
+padding: 18px 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 100;
+border-bottom: 1px solid rgba(94, 158, 255, 0.3);
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo-icon {
+width: 50px;
+height: 50px;
+background: linear-gradient(135deg, #4facfe, #00f2fe);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+color: #0c0c2c;
+box-shadow: 0 0 15px rgba(79, 172, 254, 0.6);
+}
+
+.logo h1 {
+font-size: 1.6rem;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight: 700;
+letter-spacing: -0.5px;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: 28px;
+}
+
+nav a {
+color: #b0b0ff;
+text-decoration: none;
+font-weight: 600;
+font-size: 1.05rem;
+transition: all 0.3s ease;
+padding: 6px 12px;
+border-radius: 6px;
+}
+
+nav a:hover, nav a.active {
+color: #ffffff;
+background: rgba(79, 172, 254, 0.15);
+transform: translateY(-2px);
+}
+
+/* Hero section */
+.hero {
+text-align: center;
+padding: 100px 20px 60px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.hero h2 {
+font-size: 3.2rem;
+margin-bottom: 24px;
+background: linear-gradient(to right, #4facfe, #00f2fe, #4facfe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-size: 200% 200%;
+animation: gradientShift 3s ease infinite;
+line-height: 1.2;
+}
+
+@keyframes gradientShift {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+.hero p {
+font-size: 1.3rem;
+line-height: 1.7;
+color: #d0d0ff;
+margin-bottom: 40px;
+max-width: 700px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* Content grid */
+.content-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 32px;
+padding: 0 20px 60px;
+max-width: 1400px;
+margin: 0 auto;
+}
+
+.card {
+background: rgba(28, 28, 80, 0.4);
+backdrop-filter: blur(10px);
+border-radius: 20px;
+padding: 32px;
+border: 1px solid rgba(94, 158, 255, 0.2);
+transition: all 0.4s ease;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+
+.card:hover {
+transform: translateY(-10px);
+background: rgba(38, 38, 90, 0.6);
+border-color: rgba(94, 158, 255, 0.4);
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.4s ease;
+}
+
+.card:hover::before {
+transform: scaleX(1);
+}
+
+.card-icon {
+font-size: 2.2rem;
+margin-bottom: 20px;
+background: linear-gradient(to right, #4facfe, #00f2fe);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+display: inline-block;
+}
+
+.card h3 {
+font-size: 1.5rem;
+margin-bottom: 16px;
+color: #ffffff;
+font-weight: 700;
+}
+
+.card p {
+font-size: 1.05rem;
+line-height: 1.6;
+color: #c0c0ff;
+margin-bottom: 0;
+}
+
+/* Footer */
+footer {
+text-align: center;
+padding: 30px;
+margin-top: 20px;
+border-top: 1px solid rgba(94, 158, 255, 0.2);
+color: #a0a0ff;
+font-size: 0.95rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+.hero h2 {
+font-size: 2.3rem;
+}
+
+.hero p {
+font-size: 1.1rem;
+}
+
+nav ul {
+gap: 18px;
+}
+
+.content-grid {
+grid-template-columns: 1fr;
+padding: 0 15px 40px;
+}
+
+.card {
+padding: 24px;
+}
+}
+
+@media (max-width: 480px) {
+header {
+padding: 15px 4%;
+}
+
+.logo h1 {
+font-size: 1.3rem;
+}
+
+nav ul {
+gap: 12px;
+}
+
+nav a {
+font-size: 0.95rem;
+padding: 4px 8px;
+}
+
+.hero {
+padding: 60px 15px 40px;
+}
+
+.hero h2 {
+font-size: 2rem;
+}
+
+.hero p {
+font-size: 1rem;
+}
+}
+img{
+    width: 80vw;
+    height: 30vw;
+    align-items: center;
+    object-fit: fill;
+}
+</style></head>
+<body>
+<!-- Animated stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Header with Navigation -->
+<header>
+<div class="logo">
+<!-- <div class="logo-icon">🌌</div> -->
+<h1>Space Biology Data</h1>
+</div>
+<nav>
+<ul>
+<li><a href="#" class="active">Home</a></li>
+<li><a href="#">Research</a></li>
+<li><a href="#">Missions</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+<h2>The Biology of Spaceflight</h2>
+<img src="image3.jpg" alt="image here">
+<p>The Biology of Spaceflight focuses on studying how living organisms—especially humans, animals, plants, and microorganisms—respond and adapt to the extreme conditions of space travel. It explores the biological changes that occur due to microgravity, cosmic radiation, isolation, and limited resources during space missions.
+In simple terms, it’s the science that helps us understand what happens to life when it leaves Earth and enters space.
+<br>
+Overview:
+When an organism travels into space, it experiences a completely different environment than Earth:
+•	There is microgravity (almost no gravity).
+•	Higher exposure to space radiation.
+•	A closed and artificial life-support system.
+•	Limited nutrients and confined living spaces.
+These factors influence nearly every biological system — from cells and genes to entire body functions.
+<br>
+Key Areas of Study:
+1.	Cellular and Molecular Biology:
+o	Researchers study how cells grow, divide, and communicate in microgravity.
+o	Microgravity affects gene expression, DNA repair, and protein formation.
+o	Understanding these changes helps protect astronauts from health issues like weakened immunity or slower wound healing.
+2.	Human Physiology:
+o	Long-term space missions cause muscle atrophy, bone loss, and changes in heart function due to lack of gravity.
+o	Fluid shifts from the legs to the upper body, leading to facial puffiness and pressure on the eyes.
+o	Studying these effects helps scientists design countermeasures such as exercise routines, special suits, and medications.
+3.	Plant Biology:
+o	Plants are studied to understand how they grow and develop without gravity’s guidance.
+o	Research helps in designing space farming systems, which will be essential for producing food and oxygen on long-duration missions.
+4.	Microbial Biology:
+o	Microbes behave differently in space — some become more resistant or aggressive.
+o	Studying microbes helps maintain spacecraft hygiene and ensures astronauts’ safety.
+5.	Animal Studies:
+o	Small animals (like mice or fruit flies) are sent to space to study genetic and developmental changes similar to those in humans.
+o	These studies offer crucial insight into how long-term space exposure affects living systems.
+<br>
+Challenges Faced in Spaceflight Biology:
+•	Radiation Exposure: Damages DNA and increases cancer risks.
+•	Microgravity Effects: Causes muscle and bone deterioration.
+•	Psychological Stress: Long isolation and confinement affect mental health.
+•	Closed Ecosystem: Limited air, food, and waste recycling create biological challenges.
+<br>
+Importance of the Biology of Spaceflight:
+•	Helps protect astronaut health during space missions.
+•	Guides the development of space habitats for long-duration missions (like Moon bases and Mars travel).
+•	Provides insights that also improve medicine on Earth, such as understanding aging, muscle loss, and immune system decline.
+•	Supports the design of life support and biological systems that sustain human life in extreme conditions.
+<br>
+Applications:
+•	Development of new exercise and diet protocols for astronauts.
+•	Creation of radiation-protection technologies.
+•	Growth of plants in space for sustainable food production.
+•	Understanding human adaptability for interplanetary missions.
+
+</p>
+</section>
+
+
+
+
+<!-- Content Grid -->
+<div class="content-grid">
+<div class="card" onclick="showContent('core')">
+<div class="card-icon">📚</div>
+<h3>Core Concepts</h3>
+<p>Understand the fundamental principles of space biology, including how microgravity and radiation affect living systems.</p>
+</div>
+
+<div class="card" onclick="showContent('life')">
+<div class="card-icon">🧬</div>
+<h3>Life Sciences in Space</h3>
+<p>Explore human physiology, plant growth, and microbial behavior in the unique conditions of space environments.</p>
+</div>
+
+<div class="card" onclick="showContent('tech')">
+<div class="card-icon">🔬</div>
+<h3>Scientific & Technological Aspects</h3>
+<p>Discover advanced research platforms, genomic technologies, and AI integration in space biology research.</p>
+</div>
+
+<div class="card" onclick="showContent('impact')">
+<div class="card-icon">🌍</div>
+<h3>Environmental and Mission Impact</h3>
+<p>Learn about space environment challenges, mission duration effects, and sustainable life support systems.</p>
+</div>
+
+<div class="card" onclick="showContent('missions')">
+<div class="card-icon">🚀</div>
+<h3>NASA Missions and Projects</h3>
+<p>Explore the International Space Station, Artemis program, and commercial partnerships advancing space biology.</p>
+</div>
+
+<div class="card" onclick="showContent('future')">
+<div class="card-icon">🔭</div>
+<h3>Future and Vision</h3>
+<p>Discover the roadmap for lunar habitats, personalized space medicine, and deep space exploration biology.</p>
+</div>
+</div>
+
+<footer>
+<p>&copy; 2025 Space Biology Explorer. Advancing life science research for humanity's future in space.</p>
+</footer>
+
+<script>
+// Create animated stars
+function createStars() {
+const starsContainer = document.getElementById('stars');
+const starCount = 120;
+
+for (let i = 0; i < starCount; i++) {
+const star = document.createElement('div');
+star.classList.add('star');
+
+// Random position
+const x = Math.random() * 100;
+const y = Math.random() * 100;
+star.style.left = `${x}%`;
+star.style.top = `${y}%`;
+
+// Random size (0.4px to 1.8px)
+const size = Math.random() * 1.4 + 0.4;
+star.style.width = `${size}px`;
+star.style.height = `${size}px`;
+
+// Random opacity
+const opacity = Math.random() * 0.7 + 0.3;
+star.style.setProperty('--opacity', opacity);
+
+// Random animation duration (2s to 6s)
+const duration = Math.random() * 4 + 2;
+star.style.setProperty('--duration', `${duration}s`);
+
+// Random animation delay
+star.style.animationDelay = `${Math.random() * 3}s`;
+
+starsContainer.appendChild(star);
+}
+}
+
+// Content data
+const contentData = {
+core: {
+title: "Core Concepts",
+details: "Space Biology is the study of how living organisms — including humans, animals, plants, and microorganisms — respond, adapt, and survive in the conditions of outer space. It explores the effects of microgravity, radiation, isolation, and space environments on biological systems."
+},
+life: {
+title: "Life Sciences in Space",
+details: "Research focuses on human health in microgravity, plant growth for sustainable food production, microbial behavior changes in space, and cellular responses to spaceflight conditions."
+},
+tech: {
+title: "Scientific & Technological Aspects",
+details: "Modern space biology utilizes advanced platforms like the ISS, genomic sequencing technologies, AI-powered data analysis, and emerging techniques like 3D bioprinting for tissue engineering."
+},
+impact: {
+title: "Environmental and Mission Impact",
+details: "Space biology addresses challenges of long-duration missions, develops closed-loop life support systems, and considers planetary protection protocols for sustainable space exploration."
+},
+missions: {
+title: "NASA Missions and Projects",
+details: "Key initiatives include ISS biological research, Artemis lunar program preparations, commercial crew partnerships, and specialized facilities like Veggie for space agriculture experiments."
+},
+future: {
+title: "Future and Vision",
+details: "The future includes establishing lunar and Martian habitats, developing personalized space medicine, enabling deep space exploration, and applying space biology discoveries to benefit life on Earth."
+}
+};
+
+// Show content function
+function showContent(key) {
+const content = contentData[key];
+if (content) {
+alert(`${content.title}\n\n${content.details}`);
+}
+}
+
+// Initialize stars on load
+window.addEventListener('load', createStars);
+</script></body>
+</html>
